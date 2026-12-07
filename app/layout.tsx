@@ -9,6 +9,7 @@ import { PWARegistrar } from "@/components/pwa-registrar";
 import "../styles/fonts.css";
 import "./globals.css";
 import "../styles/imessage26.css";
+import "../styles/desktop-fullscreen.css";
 
 export const viewport: Viewport = {
   width: "device-width",
