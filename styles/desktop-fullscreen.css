@@ -1,0 +1,117 @@
+/* ============================================================================
+   桌面端全屏模式 desktop-fullscreen.css
+   ----------------------------------------------------------------------------
+   现状（改动前）：
+   · styles/base.css 里 .app-root 是 width: min(1120px, 92vw) + 上下 64px padding；
+   · styles/phone-shell.css 里 .phone-shell 固定 390 × 844，外面套 .phone-case
+     （不锈钢中框、黑边、侧键、投影），整块高度 844 + 外壳 > 一般笔记本视口高度；
+   · 去掉外壳、铺满屏幕的规则只写在一个触屏媒体查询里
+     @media (max-width: 500px) and (hover: none) and (pointer: coarse)，
+     所以手机上是「全屏 App」，电脑上却是「手机模型 + 需要滚动」。
+
+   本文件：在视口宽度 ≥ 501px 时生效（电脑、平板、手机横屏），
+   · 拆掉手机外壳（中框、黑边、侧键、圆角、投影全部去掉）；
+   · 应用尺寸改为 100% × 100dvh，正好等于浏览器可视区，页面不再上下滚动；
+   · 隐藏仿 iPhone 状态栏（时间 / 信号 / 电量 / 灵动岛）；
+   · 竖屏手机（≤500px）不受任何影响，规则与手机上完全一致。
+   ========================================================================== */
+
+@media (min-width: 501px) {
+  /* ── 1. 尺寸变量：整屏，且外壳厚度全部归零 ───────────────────────────── */
+  .phone-shell-wrap {
+    --phone-screen-width: 100vw;
+    --phone-screen-height: 100dvh;
+    --phone-total-width: 100vw;
+    --phone-frame-size: 0px;
+    --phone-case-padding: 0px;
+    --phone-case-border-size: 0px;
+    --phone-screen-radius: 0px;
+    --phone-frame-radius: 0px;
+    --phone-case-radius: 0px;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 0;
+  }
+
+  /* ── 2. 页面骨架：铺满可视区，去掉原有 92vw / 24px+40px padding ──────── */
+  .app-root,
+  .app-root.splash-root {
+    width: 100%;
+    height: 100vh;   /* 老浏览器回退 */
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--c-page-body-bg, #eef2f6);
+  }
+
+  /* 只有挂载了手机外壳的页面才锁滚动；/characters 这类独立长页面照常可滚 */
+  html:has(.phone-shell-wrap),
+  body:has(.phone-shell-wrap) {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* ── 3. 外壳：中框 / 黑边 / 圆角 / 投影 / 侧键 全部移除 ───────────────── */
+  .phone-shell-wrap .phone-case {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .phone-shell-wrap .phone-case::before,
+  .phone-shell-wrap .phone-case::after {
+    content: none;
+    display: none;
+  }
+
+  .phone-shell-wrap .phone-frame {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .phone-shell-wrap .phone-frame::before,
+  .phone-shell-wrap .phone-frame::after {
+    content: none;
+    display: none;
+  }
+
+  /* ── 4. 屏幕：宽高都等于窗口，圆角归零（真·全屏） ─────────────────────── */
+  .phone-shell-wrap .phone-shell {
+    width: 100%;
+    height: 100vh;   /* 老浏览器回退 */
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  /* ── 5. 隐藏仿 iPhone 状态栏（时间 / 信号 / 电量 / 灵动岛） ───────────── */
+  .phone-status-bar,
+  .status-island {
+    display: none !important;
+  }
+
+  /* ── 6. 全屏后壁纸铺满，避免边缘出现 12px 底色白边 ───────────────────── */
+  .phone-shell-wrap .phone-wallpaper {
+    border-radius: 0;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   可选：如果你以后想在超大显示器上限制宽度（比如最宽 560px、左右居中），
+   把上面 .phone-shell-wrap 的 width: 100% 换成下面两行即可：
+     width: min(100%, 560px);
+     margin-inline: auto;
+   （高度仍是 100dvh，依旧不用滚动。）
+   -------------------------------------------------------------------------- */
