@@ -115,3 +115,72 @@
      margin-inline: auto;
    （高度仍是 100dvh，依旧不用滚动。）
    -------------------------------------------------------------------------- */
+/* 电脑窗口缩窄或缩矮时，保持桌面居中并完整可见。 */
+@media (min-width: 501px), (pointer: fine), (hover: hover) {
+  .phone-shell-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone-shell:not(.app-open-shell) {
+    --desktop-slot-size: min(66px, 16vw, calc(8.5dvh - 8px));
+    --desktop-slot-gap: min(20px, 4vw, 2.5dvh);
+  }
+
+  .phone-workspace:not(.app-open) {
+    margin-top: min(var(--home-grid-top-offset), max(12px, calc(20dvh - 105px)));
+  }
+
+  .phone-shell .icon-grid,
+  .phone-shell .dock {
+    --slot-size: var(--desktop-slot-size);
+    --slot-gap-x: var(--desktop-slot-gap);
+  }
+
+  .phone-shell .icon-grid {
+    padding-bottom: min(var(--home-grid-bottom-trim), max(4px, calc(20dvh - 115px)));
+    grid-auto-rows: minmax(0, 1fr);
+  }
+
+  .phone-shell .icon-grid .icon-item {
+    align-self: start;
+    min-height: 0;
+    gap: min(5px, 0.6dvh);
+  }
+
+  .phone-shell .icon-grid .icon-label {
+    font-size: min(calc(9.9px * var(--app-text-scale, 1)), 2dvh);
+  }
+
+  .phone-shell .dock {
+    min-height: min(var(--dock-height, 92px), 13dvh);
+  }
+
+  .phone-shell .dock .dock-item {
+    min-height: 0;
+  }
+
+  .phone-shell .dock .dock-glyph-box {
+    width: min(58px, var(--slot-size));
+    height: min(58px, var(--slot-size));
+  }
+
+  .phone-shell .icon-grid .icon-glyph,
+  .phone-shell .dock .icon-glyph {
+    width: min(28px, calc(var(--slot-size) * 0.56));
+    height: min(28px, calc(var(--slot-size) * 0.56));
+  }
+
+  .phone-shell .icon-grid .wg-lt-time {
+    font-size: min(calc(96px * var(--app-text-scale, 1)), 21vw, 12dvh);
+  }
+
+  .phone-shell .icon-grid .wg-lt-date {
+    font-size: min(calc(16px * var(--app-text-scale, 1)), 2.7dvh);
+  }
+
+  .phone-shell .icon-grid .wg-mood-bubble {
+    max-width: 100%;
+    font-size: min(calc(13px * var(--app-text-scale, 1)), 4vw, 2.3dvh);
+    padding: min(8px, 1.25dvh) min(16px, 3vw);
+  }
+}
