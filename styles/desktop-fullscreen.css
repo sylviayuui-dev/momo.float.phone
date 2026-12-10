@@ -184,3 +184,10 @@
     padding: min(8px, 1.25dvh) min(16px, 3vw);
   }
 }
+
+/* 桌面全屏已隐藏状态栏，页头仅保留设备的顶部安全区。 */
+@media (min-width: 501px), (pointer: fine), (hover: hover) {
+  .phone-shell-wrap .phone-shell {
+    --page-header-safe-top: env(safe-area-inset-top, 0px);
+  }
+}
